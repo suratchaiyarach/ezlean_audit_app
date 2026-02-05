@@ -288,9 +288,9 @@ export function History() {
                             })}
                           </TableCell>
                           <TableCell>
-                            {audit.production_line.factory.factory_name}
+                            {audit.production_line?.factory?.factory_name ?? '-'}
                           </TableCell>
-                          <TableCell>{audit.production_line.line_name}</TableCell>
+                          <TableCell>{audit.production_line?.line_name ?? '-'}</TableCell>
                           <TableCell>{audit.auditor_name}</TableCell>
                           <TableCell>{shiftLabel}</TableCell>
                           <TableCell>

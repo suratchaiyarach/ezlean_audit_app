@@ -11,10 +11,10 @@ export function exportToExcel(
   const worksheet = XLSX.utils.json_to_sheet(
     data.map((session) => ({
       'วันที่': format(new Date(session.audit_date), 'dd/MM/yyyy', { locale: th }),
-      'โรงงาน': session.production_line.factory.factory_name,
-      'รหัสโรงงาน': session.production_line.factory.factory_code,
-      'ไลน์การผลิต': session.production_line.line_name,
-      'ประเภทไลน์': session.production_line.line_type,
+      'โรงงาน': session.production_line?.factory?.factory_name ?? '-',
+      'รหัสโรงงาน': session.production_line?.factory?.factory_code ?? '-',
+      'ไลน์การผลิต': session.production_line?.line_name ?? '-',
+      'ประเภทไลน์': session.production_line?.line_type ?? '-',
       'ผู้ตรวจ': session.auditor_name,
       'กะ': SHIFTS.find((s) => s.value === session.shift)?.label || session.shift,
       'คะแนนรวม': session.total_score,

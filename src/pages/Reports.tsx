@@ -48,9 +48,9 @@ export function Reports() {
   })
 
   // Group audits by factory and line
-  const groupedData = monthlyAudits?.reduce((acc, audit) => {
-    const factoryKey = audit.production_line.factory.factory_name
-    const lineKey = audit.production_line.line_name
+  const groupedData = monthlyAudits?.filter(audit => audit.production_line?.factory).reduce((acc, audit) => {
+    const factoryKey = audit.production_line!.factory!.factory_name
+    const lineKey = audit.production_line!.line_name
 
     if (!acc[factoryKey]) {
       acc[factoryKey] = {}
