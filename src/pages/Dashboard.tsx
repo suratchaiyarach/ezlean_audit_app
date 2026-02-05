@@ -50,6 +50,7 @@ import { useFactories } from '@/hooks/useFactories'
 import { useProductionLines } from '@/hooks/useProductionLines'
 import { useAuditStats, useAuditTrends } from '@/hooks/useAuditStats'
 import { useAuditHistory } from '@/hooks/useAuditHistory'
+import { useCategoryStats } from '@/hooks/useCategoryStats'
 import { getPerformanceLevel } from '@/utils/scoring'
 
 const PERFORMANCE_COLORS = {
@@ -83,14 +84,13 @@ export function Dashboard() {
     ...filters,
     limit: 10,
   })
+  const { data: categoryStats, isLoading: categoryLoading } = useCategoryStats(filters)
 
-  // Prepare category data (mock for now - would need real data from responses)
-  const categoryData = [
-    { name: 'A - Input', score: 85 },
-    { name: 'B - Process', score: 78 },
-    { name: 'C - Output', score: 92 },
-    { name: 'D - Action', score: 88 },
-  ]
+  // Prepare category data from real stats
+  const categoryData = categoryStats?.map((cat) => ({
+    name: `${cat.categoryCode} - ${cat.categoryName}`,
+    score: cat.avgPercentage,
+  })) || []
 
   // Prepare performance distribution data
   const performanceDistribution = [
@@ -327,16 +327,26 @@ export function Dashboard() {
             <CardTitle>คะแนนตามหมวดหมู่</CardTitle>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={categoryData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" />
-                <YAxis domain={[0, 100]} />
-                <Tooltip formatter={(value: number) => [`${value}%`, 'คะแนน']} />
-                <Legend formatter={() => 'คะแนนเฉลี่ย (%)'} />
-                <Bar dataKey="score" fill="#3b82f6" />
-              </BarChart>
-            </ResponsiveContainer>
+            {categoryLoading ? (
+              <div className="h-[300px] flex items-center justify-center">
+                <p className="text-muted-foreground">กำลังโหลด...</p>
+              </div>
+            ) : categoryData.length > 0 ? (
+              <ResponsiveContainer width="100%" height={300}>
+                <BarChart data={categoryData}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="name" />
+                  <YAxis domain={[0, 200]} />
+                  <Tooltip formatter={(value: number) => [`${value}%`, 'คะแนน']} />
+                  <Legend formatter={() => 'คะแนนเฉลี่ย (%)'} />
+                  <Bar dataKey="score" fill="#3b82f6" />
+                </BarChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="h-[300px] flex items-center justify-center">
+                <p className="text-muted-foreground">ไม่มีข้อมูล</p>
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>

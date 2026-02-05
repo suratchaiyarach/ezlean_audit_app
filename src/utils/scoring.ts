@@ -1,13 +1,20 @@
 import type { Score } from '@/lib/database.types'
 
-export const MAX_SCORE = 50 // 25 items × 2 points each
+export const DEFAULT_ITEM_COUNT = 25 // Default number of audit items
 
 export function calculateTotalScore(responses: Array<{ score: Score }>): number {
   return responses.reduce((total, response) => total + response.score, 0)
 }
 
-export function calculatePercentage(totalScore: number): number {
-  return Math.round((totalScore / MAX_SCORE) * 100 * 100) / 100 // Round to 2 decimal places
+/**
+ * Calculate percentage based on dynamic item count.
+ * Score 1 = follow standard = 100% (if all items)
+ * Score 2 = beyond standard = 200% (if all items)
+ * Formula: (totalScore / itemCount) × 100
+ */
+export function calculatePercentage(totalScore: number, itemCount: number = DEFAULT_ITEM_COUNT): number {
+  if (itemCount === 0) return 0
+  return Math.round((totalScore / itemCount) * 100 * 100) / 100 // Round to 2 decimal places
 }
 
 export type PerformanceLevel = {

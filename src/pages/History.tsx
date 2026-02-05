@@ -301,7 +301,7 @@ export function History() {
                                 {audit.percentage}%
                               </Badge>
                               <p className="text-xs text-muted-foreground">
-                                {audit.total_score}/50
+                                {audit.total_score}/{audit.item_count || 25}
                               </p>
                             </div>
                           </TableCell>

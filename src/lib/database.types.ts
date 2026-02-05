@@ -68,6 +68,7 @@ export interface Database {
           status: AuditStatus
           total_score: number
           percentage: number
+          item_count: number
           created_at: string
           updated_at: string
         }
@@ -80,6 +81,7 @@ export interface Database {
           status?: AuditStatus
           total_score?: number
           percentage?: number
+          item_count?: number
           created_at?: string
           updated_at?: string
         }
@@ -92,6 +94,7 @@ export interface Database {
           status?: AuditStatus
           total_score?: number
           percentage?: number
+          item_count?: number
           created_at?: string
           updated_at?: string
         }

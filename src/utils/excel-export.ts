@@ -18,7 +18,7 @@ export function exportToExcel(
       'ผู้ตรวจ': session.auditor_name,
       'กะ': SHIFTS.find((s) => s.value === session.shift)?.label || session.shift,
       'คะแนนรวม': session.total_score,
-      'คะแนนเต็ม': 50,
+      'คะแนนเต็ม': session.item_count || 25,
       'เปอร์เซ็นต์': `${session.percentage}%`,
       'สถานะ': session.status === 'completed' ? 'เสร็จสิ้น' : 'แบบร่าง',
       'ระดับประสิทธิภาพ': getPerformanceLevelText(session.percentage),

@@ -48,6 +48,7 @@ export function useCreateAuditSession() {
       status: 'in_progress' | 'completed'
       totalScore: number
       percentage: number
+      itemCount: number
       responses: Array<{
         itemId: string
         score: 0 | 1 | 2
@@ -66,6 +67,7 @@ export function useCreateAuditSession() {
           status: data.status,
           total_score: data.totalScore,
           percentage: data.percentage,
+          item_count: data.itemCount,
         })
         .select()
         .single()
@@ -113,6 +115,7 @@ export function useUpdateAuditSession() {
       status: 'in_progress' | 'completed'
       totalScore: number
       percentage: number
+      itemCount: number
       responses: Array<{
         itemId: string
         score: 0 | 1 | 2
@@ -131,6 +134,7 @@ export function useUpdateAuditSession() {
           status: data.status,
           total_score: data.totalScore,
           percentage: data.percentage,
+          item_count: data.itemCount,
         })
         .eq('id', data.id)
 

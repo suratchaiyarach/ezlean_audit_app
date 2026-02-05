@@ -124,11 +124,17 @@ export function AuditForm() {
   // Watch all responses for real-time score calculation
   const watchedResponses = watch('responses')
 
+  // Calculate total item count from categories
+  const totalItemCount = categories?.reduce(
+    (sum, cat) => sum + cat.items.length,
+    0
+  ) || 0
+
   const totalScore = Object.values(watchedResponses || {}).reduce(
     (sum, response) => sum + (response?.score || 0),
     0
   )
-  const percentage = calculatePercentage(totalScore)
+  const percentage = calculatePercentage(totalScore, totalItemCount)
   const performanceLevel = getPerformanceLevel(percentage)
 
   // Handle factory change
@@ -155,6 +161,7 @@ export function AuditForm() {
       status,
       totalScore,
       percentage,
+      itemCount: totalItemCount,
       responses: responsesArray,
     }
 
@@ -465,7 +472,7 @@ export function AuditForm() {
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div className="space-y-1">
                 <div className="text-3xl font-bold">
-                  {totalScore} / 50 ({percentage}%)
+                  {totalScore} / {totalItemCount} ({percentage}%)
                 </div>
                 <Badge
                   className={`${performanceLevel.bgClass} ${performanceLevel.textClass} border-2 ${performanceLevel.borderClass}`}

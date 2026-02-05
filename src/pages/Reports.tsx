@@ -71,6 +71,11 @@ export function Reports() {
         const avgPercentage =
           audits.reduce((sum, a) => sum + a.percentage, 0) / audits.length
 
+        // Calculate average item count for display
+        const avgItemCount = Math.round(
+          audits.reduce((sum, a) => sum + (a.item_count || 25), 0) / audits.length
+        )
+
         return {
           lineName,
           totalAudits: audits.length,
@@ -81,6 +86,7 @@ export function Reports() {
                 audits.length) *
                 10
             ) / 10,
+          avgItemCount,
         }
       })
 
@@ -290,7 +296,7 @@ export function Reports() {
                               {line.lineName}
                             </TableCell>
                             <TableCell>{line.totalAudits}</TableCell>
-                            <TableCell>{line.avgScore}/50</TableCell>
+                            <TableCell>{line.avgScore}/{line.avgItemCount}</TableCell>
                             <TableCell>
                               <Badge
                                 className={`${performance.bgClass} ${performance.textClass}`}
